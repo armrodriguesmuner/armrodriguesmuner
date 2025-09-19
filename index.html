@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Arissa RODRIGUES MUNER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .quote {
+            background: linear-gradient(45deg, #2c3e50, #34495e, #667eea);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-style: italic;
+            font-size: 15px;
+            font-weight: 300;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .name {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .title {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9em;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .main-content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #764ba2;
+        }
+        
+        .profile-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+            color: #555;
+        }
+        
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .company {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .position {
+            font-style: italic;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .period {
+            color: #666;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .project-title {
+            font-weight: 600;
+            color: #764ba2;
+            margin: 10px 0 5px 0;
+        }
+        
+        .experience-item ul {
+            list-style: none;
+            margin: 10px 0;
+        }
+        
+        .experience-item li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .experience-item li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .environment {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        .expertise-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .expertise-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .expertise-row.double {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .expertise-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(139, 108, 232, 0.1);
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1;
+        }
+        
+        .expertise-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 108, 232, 0.15);
+        }
+        
+        .specialties {
+            border-top: 3px solid #8b6ce8;
+        }
+        
+        .tools {
+            border-top: 3px solid #667eea;
+        }
+        
+        .methods {
+            border-top: 3px solid #b39ddb;
+        }
+        
+        .certifications {
+            border-top: 3px solid #9c88ff;
+        }
+        
+        .card-icon {
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        .expertise-card h4 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        .specialty-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+        
+        .tag {
+            background: linear-gradient(45deg, #8b6ce8, #667eea);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .tools-list, .methods-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 6px;
+        }
+        
+        .tool-item, .method-item {
+            background: #f8f9fa;
+            padding: 6px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.75em;
+            border: 1px solid #e9ecef;
+        }
+        
+        .cert-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #ddd;
+        }
+        
+        .cert-item.advanced {
+            border-left-color: #8b6ce8;
+        }
+        
+        .cert-item.foundation {
+            border-left-color: #667eea;
+        }
+        
+        .cert-item.education {
+            border-left-color: #b39ddb;
+        }
+        
+        .cert-year {
+            background: #2c3e50;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.75em;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .cert-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.8em;
+        }
+        
+        .education-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .education-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+        }
+        
+        .education-icon {
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        .education-content {
+            flex: 1;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .pyramid-container {
+                margin: 20px 0;
+            }
+            
+            .level-top, .level-middle, .level-bottom {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .tools-methods-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .cert-foundation {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .achievement-item {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .achievement-item::before {
+            content: '✓';
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .cv-container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="quote">
+            "Ce sont les failles qui laissent passer la lumière"
+        </div>
+        
+        <div class="header">
+            <div class="profile-image">
+                🕵️‍♀️
+            </div>
+            <h1 class="name">Arissa RODRIGUES MUNER</h1>
+            <p class="title">Test Analyst • 7,5 ans d'expérience • Spécialiste Migrations Critiques</p>
+            <div class="contact-info">
+                <div class="contact-item">📧 arissarodriguesmuner@gmail.com</div>
+                <div class="contact-item">📱 +33613497479</div>
+                <div class="contact-item">💼 LinkedIn</div>
+                <div class="contact-item">🌍 PT/FR/EN (tech)</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title">PROFIL</h2>
+                <p class="profile-text">
+                    Passionnée par les résolutions des enquêtes les plus folles, je transforme chaque défi technique en opportunité d'amélioration. Avec <strong>8 années d'expérience</strong>, je combine rigueur méthodologique et créativité pour débusquer les anomalies les plus dissimulées. Mon approche : allier précision chirurgicale et vision stratégique pour livrer des solutions d'excellence. Collaboratrice appréciée pour son énergie positive et sa détermination à faire de chaque projet une réussite collective.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">EXPÉRIENCES CLÉS</h2>
+                
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="company">NÉO-SOFT</div>
+                            <div class="position">Homologatrice Senior</div>
+                        </div>
+                        <div class="period">2022 - Aujourd'hui</div>
+                    </div>
+                    <div class="project-title">PICKUP (La Poste) - Migration Oracle → MongoDB</div>
+                    <ul>
+                        <li>Homologation d'un réseau de <strong>100 000 points relais en Europe</strong></li>
+                        <li>Tests du cycle de vie des colis (<strong>millions de colis/an</strong> - et oui, même celui de votre dernière commande !)</li>
+                        <li>Tests de mise en place de l'<strong>interopérabilité des transporteurs</strong> (Chronopost, Colissimo, DPD) pour optimiser tournées et carburants</li>
+                        <li>Migration application mobile PDA vers nouvelle solution pour gestion pudos (réception/collecte)</li>
+                        <li>Déploiement <strong>international</strong> : Jadlog (Brésil), Seur Tipsa (Espagne), Viatem (Suisse), Welco (FR), BRT (Italie), Slovaquie, Portugal, Grande-Bretagne, Benelux, République Tchèque</li>
+                        <li>Partenariats consignes VintedGO, retours Amazon</li>
+                        <li>Conception et exécution de stratégies de tests sur-mesure pour migration pays par pays</li>
+                    </ul>
+                    <div class="environment"><em>Env: MongoDB, PostgreSQL, Azure DevOps | Agile/SAFe</em></div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="company">NÉO-SOFT</div>
+                            <div class="position">Testeuse Intégratrice</div>
+                        </div>
+                        <div class="period">2020 - 2022</div>
+                    </div>
+                    <div class="project-title">EA2/ASP - Refonte SI Entreprises Adaptées</div>
+                    <ul>
+                        <li>Modernisation complète SI pour nouveau cadre réglementaire</li>
+                        <li>Tests du nouvel extranet ASP pour la gestion des Entreprises Adaptées</li>
+                        <li>Équipe agile 12 personnes : conception stratégies de tests, campagnes complexes</li>
+                        <li>Gestion anomalies avec priorisation métier (quand politique et technique se rencontrent harmonieusement)</li>
+                    </ul>
+                    <div class="environment"><em>Env: PostgreSQL, Xstudio, JIRA | Cycle V/Agile</em></div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="company">ATOS</div>
+                            <div class="position">Intégratrice</div>
+                        </div>
+                        <div class="period">2017 - 2019</div>
+                    </div>
+                    <div class="project-title">ACOSS (Sécurité Sociale)</div>
+                    <ul>
+                        <li>Tests applications critiques <strong>agents URSSAF</strong></li>
+                        <li>Équipe 12 intégrateurs, 3 domaines transverses</li>
+                        <li>Tests fonctionnels + web services (SoapUI), distribution livrables production</li>
+                    </ul>
+                    <div class="environment"><em>Env: Linux, MySQL, HP ALM Quality Center | Cycle V</em></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">EXPERTISE TECHNIQUE</h2>
+                <div class="pyramid-structure">
+                    <div class="pyramid-top">
+                        <div class="expertise-card specialties">
+                            <div class="card-icon">🎯</div>
+                            <h4>SPÉCIALITÉS</h4>
+                            <div class="specialty-tags">
+                                <span class="tag">Migration BD critiques</span>
+                                <span class="tag">Tests d'intégration fonctionnelle</span>
+                                <span class="tag">Homologation haute volumétrie</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pyramid-middle">
+                        <div class="expertise-card tools">
+                            <div class="card-icon">⚡</div>
+                            <h4>OUTILS</h4>
+                            <div class="tools-list">
+                                <div class="tool-item">Azure DevOps</div>
+                                <div class="tool-item">JIRA</div>
+                                <div class="tool-item">Xstudio</div>
+                                <div class="tool-item">SoapUI</div>
+                                <div class="tool-item">MongoDB</div>
+                                <div class="tool-item">PostgreSQL</div>
+                                <div class="tool-item">Quality Center</div>
+                            </div>
+                        </div>
+                        
+                        <div class="expertise-card methods">
+                            <div class="card-icon">⚙️</div>
+                            <h4>MÉTHODES</h4>
+                            <div class="methods-list">
+                                <div class="method-item">SAFe</div>
+                                <div class="method-item">Agile/Scrum</div>
+                                <div class="method-item">Cycle V</div>
+                                <div class="method-item">Stratégies tests</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pyramid-base">
+                        <div class="expertise-card certifications">
+                            <div class="card-icon">🏅</div>
+                            <h4>CERTIFICATIONS</h4>
+                            <div class="cert-timeline">
+                                <div class="cert-item advanced">
+                                    <span class="cert-year">2023</span>
+                                    <span class="cert-name">ISTQB Advanced Test Automation</span>
+                                </div>
+                                <div class="cert-item foundation">
+                                    <span class="cert-year">2022</span>
+                                    <span class="cert-name">ISTQB Foundation + Agile</span>
+                                </div>
+                                <div class="cert-item foundation">
+                                    <span class="cert-year">2017</span>
+                                    <span class="cert-name">ISTQB Foundation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">FORMATIONS</h2>
+                <div class="education-container">
+                    <div class="education-item">
+                        <div class="education-icon">🎓</div>
+                        <div class="education-content">
+                            <strong>Consultant Qualification Logiciel Bac+4</strong> - Mention Bien - FITEC (2017)<br>
+                            <strong>Bac Pro Logistique</strong> - Mention Assez Bien - REFLETS (2011)<br>
+                            <strong>Master Biomédecine</strong> - UNICEUB Brasilia (2008)<br>
+                            <strong>Technicien en Météorologie</strong> - ETB Brasilia (2007)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">VALEUR AJOUTÉE</h2>
+                <div class="achievements">
+                    <div class="achievement-item">
+                        <strong>Projets d'envergure nationale et internationale</strong> validés avec succès
+                    </div>
+                    <div class="achievement-item">
+                        <strong>Spécialiste migrations critiques</strong> sans interruption de service
+                    </div>
+                    <div class="achievement-item">
+                        <strong>Stratégies de test avancées</strong> : Maîtrise des tests complexes multi-applications
+                    </div>
+                    <div class="achievement-item">
+                        <strong>Polyvalence sectorielle</strong> : Logistique/E-commerce, Social, Sécurité sociale
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
